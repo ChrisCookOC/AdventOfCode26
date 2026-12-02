@@ -1,10 +1,10 @@
 
 import aoc.Day1.Day1
-import aoc.Day2.Day2
-import aoc.Day3.Day3
-import aoc.Day4.Day4
-import aoc.Day5.Day5
-import aoc.Day6.Day6
+//import aoc.Day2.Day2
+//import aoc.Day3.Day3
+//import aoc.Day4.Day4
+//import aoc.Day5.Day5
+//import aoc.Day6.Day6
 
 object App {
 
