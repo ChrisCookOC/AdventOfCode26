@@ -7,7 +7,7 @@ class DayXSpec extends AnyWordSpec {
 
   private val dayX = DayX()
 
-  "routine" should {
+  "code" should {
 
     "do thing" in {
       //dayX.thing() mustBe blah
