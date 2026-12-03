@@ -11,7 +11,8 @@ case class Day1() {
 
     val list = fileToList(file)
 
-    System.out.println("Thing is " + multiplyTopThree(countOccurrences(list)))
+//    System.out.println("Thing is " + multiplyTopThree(countOccurrences(list)))
+    System.out.println("Thing is " + multiplyBottomThree(countOccurrences(list)))
 
   }
 
@@ -31,8 +32,8 @@ case class Day1() {
     ListMap.from(map.toSeq.sortBy(_._2).reverse).take(3).keys.product
   }
 
-//  def mostCommonIdProduct(list: List[Int]): Int = {
-//      list.sorted.reverse.splitAt(3)._1.product
-//  }
+  def multiplyBottomThree(map: Map[Int, Int]): Int = {
+    ListMap.from(map.toSeq.sortBy(_._2)).take(3).keys.product
+  }
 
 }

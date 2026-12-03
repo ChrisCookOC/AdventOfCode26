@@ -22,11 +22,21 @@ class Day1Spec extends AnyWordSpec {
       day1.multiplyTopThree(Map(1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5)) mustBe 60
     }
 
+    "productLeast" in {
+      day1.multiplyBottomThree(Map(1 -> 1, 2 -> 2, 3 -> 3, 4 -> 4, 5 -> 5)) mustBe 6
+    }
+
     "suppliedTest" in {
       val srcList = day1.fileToList(Source.fromString(testCase))
       val occ = day1.countOccurrences(srcList)
       day1.multiplyTopThree(occ) mustBe 186276
 
+    }
+
+    "suppliedTestPt2" in {
+      val srcList = day1.fileToList(Source.fromString(testCase))
+      val occ = day1.countOccurrences(srcList)
+      day1.multiplyBottomThree(occ) mustBe 193050
     }
 
   }
