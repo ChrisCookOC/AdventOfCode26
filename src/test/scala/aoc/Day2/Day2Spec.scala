@@ -82,4 +82,23 @@ class Day2Spec extends AnyWordSpec {
       day2.sumDistance("vvvvvv") mustBe 35
     }
   }
+
+  "reorderProgram" should {
+
+    "1 char" in {
+      day2.reorderProgram("r") mustBe "r"
+    }
+
+    "2 char" in {
+      day2.reorderProgram("or") mustBe "ro"
+    }
+
+    "just ors" in {
+      day2.reorderProgram("ororrrooror") mustBe "rrrrrrooooo"
+    }
+
+    "all letters" in {
+      day2.reorderProgram("roygbv") mustBe "rvbgyo"
+    }
+  }
 }

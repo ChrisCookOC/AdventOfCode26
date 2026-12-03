@@ -15,18 +15,23 @@ case class Day2() {
       .toList
       .head
 
-    System.out.println("Thing is " + sumDistance(list))
+    val reordered = reorderProgram(list)
+    System.out.println("Thing is " + sumDistance(reordered))
 
   }
 
   def findDistance(start: String, end: String): Int = {
-    val diff = rainbow.indexOf(end) - rainbow.indexOf(start)
+    val diff = calcDistance(start, end)
     if (diff == 0)
       6
     else if (diff < 0)
       6 + diff
     else
      diff
+  }
+
+  private def calcDistance(start: String, end: String): Int = {
+    rainbow.indexOf(end) - rainbow.indexOf(start)
   }
 
   def sumDistance(program: String): Int = {
@@ -36,6 +41,12 @@ case class Day2() {
         (cur._1 + findDistance(cur._2, next), next)
       })
       ._1
+  }
+
+  def reorderProgram(program: String): String = {
+    val reorderOrder = rainbow.substring(0,1) + rainbow.substring(1).reverse
+    program.split("").sortWith((x,y) => reorderOrder.indexOf(x) < reorderOrder.indexOf(y))
+      .mkString
   }
 
 }
