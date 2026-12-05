@@ -38,6 +38,8 @@ A robot with program vbgyor would travel a total distance of 30.
 A robot with program vvvvvv would travel a total distance of 35.
 However, the robot's actual program is much longer. Starting at a red waypoint, what distance would the program cause the robot to travel?
 
+Your puzzle answer was 3769.
+
 --- Part Two ---
 Unfortunately, you've confirmed the Elves' suspicions: this program simply won't take the robot far enough.
 
@@ -61,4 +63,8 @@ The program vrvbvg could be rearranged into rvvvbg, a total distance of 33.
 The program groovyyoyo could be rearranged for a total distance of 55.
 The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
 Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
+
+Your puzzle answer was 6175.
+
+Both parts of this puzzle are complete! They provide two gold stars: **
 
