@@ -13,7 +13,7 @@ case class Day4() {
       .getLines()
       .toList
 
-    System.out.println("Thing is " + sumMinInstructions(list))
+    System.out.println("Thing is " + sumMinInstructionsPt2(list))
 
   }
 
@@ -108,6 +108,40 @@ case class Day4() {
 
   def sumMinInstructions(list: List[String]): Int = {
     list.map(findMinimumInstructionSize).sum
+  }
+
+  def barcodeEquals(str1: String, str2: String): Boolean = {
+    str1.zip(str2).forall((a, b) => a == b || a == '?' || b == '?')
+  }
+
+  @tailrec
+  private def findLongestSubString2(barcode: String, currentTry: Int): Int = {
+    barcode.length match {
+      case length if currentTry == length => length
+      case length
+          if length % currentTry == 0 &&
+            !barcode.substring(0, currentTry).matches("\\?+")
+            && barcodeEquals(
+              barcode,
+              barcode.substring(0, currentTry).repeat(length / currentTry)
+            ) =>
+        currentTry
+      case length
+          if !barcode.substring(0, currentTry).matches("\\?+") &&
+            barcodeEquals(
+              barcode,
+              barcode
+                .substring(0, currentTry)
+                .repeat(length / currentTry) + barcode
+                .substring(0, length % currentTry)
+            ) =>
+        currentTry
+      case _ => findLongestSubString2(barcode, currentTry + 1)
+    }
+  }
+
+  def sumMinInstructionsPt2(list: List[String]): Int = {
+    findLongestSubString2(list.mkString, 1)
   }
 
 }
