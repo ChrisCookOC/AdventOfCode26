@@ -62,6 +62,12 @@ class Day5Spec extends AnyWordSpec {
         day5.updateScreenWithButtonPress("173", "[oct]") mustBe "255"
       }
 
+      "can't go above 4 dig" in {
+        day5.updateScreenWithButtonPress("4096", "[*2]") mustBe "8192"
+        day5.updateScreenWithButtonPress("8192", "[*2]") mustBe "8192"
+
+      }
+
     }
 
     "for bksp button press" when {
@@ -84,5 +90,10 @@ class Day5Spec extends AnyWordSpec {
   "do calc" in {
     day5.sumAllResultsFromAllButtonCombos(List("[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]")) mustBe 4268
   }
+
+  "do calc2" in {
+    day5.sumAllResultsFromAllButtonCombosPt2(List("[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]")) mustBe 35332647
+  }
+
 
 }
