@@ -75,7 +75,6 @@ case class Day5() {
         result = updateScreenWithButtonPress(test, button)
       } yield result
 
-      // Potential opts - ordered list? store res as num rather than str?
       tryButtonsForEachNewResult(possButtons,
         allResults.union(results.toSet),
         results.filterNot(allResults.contains))
